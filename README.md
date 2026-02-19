@@ -19,4 +19,8 @@ Outputs:
 python -m venv .venv
 source .venv/bin/activate  # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
-ci-preflight --url https://example.com --require-env CI
+ci-preflight --require-env PATH --url https://example.com --print-json --junit out/junit.xml
+
+## Why
+
+In distributed build environments, small configuration or networking issues can cause avoidable pipeline failures. This tool provides a lightweight, deterministic preflight check to surface those issues early.
