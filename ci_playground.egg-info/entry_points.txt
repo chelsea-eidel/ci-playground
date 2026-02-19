@@ -1,0 +1,2 @@
+[console_scripts]
+ci-preflight = ci_playground.cli:main

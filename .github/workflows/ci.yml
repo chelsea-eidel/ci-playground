@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e ".[dev]"
+      - name: Run tests
+        run: |
+          pytest --cov=ci_playground --cov-report=term-missing
+      - name: Run preflight (example)
+        run: |
+          ci-preflight --require-env GITHUB_ACTIONS --url https://example.com --print-json --junit out/junit.xml
+      - name: Upload junit
+        uses: actions/upload-artifact@v4
+        with:
+          name: junit
+          path: out/junit.xml

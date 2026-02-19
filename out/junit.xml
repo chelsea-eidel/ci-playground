@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="ci-preflight" tests="3" failures="0" timestamp="2026-02-19T13:50:04Z">
+<testcase classname="ci-preflight" name="python_runtime" />
+<testcase classname="ci-preflight" name="env_vars" />
+<testcase classname="ci-preflight" name="url_reachability" />
+</testsuite>
